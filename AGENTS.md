@@ -2,6 +2,8 @@
 
 PHP 8.2 library (`ponchopay/pp-php`) for the PonchoPay HTTP API. Not an application. Public surface is `PonchoPay\Client` / `ClientInterface`, file-autoloaded `createToken` / `createJWT`, and the empty `Types` class (phpstan aliases only).
 
+> This file is for working on this package. If you're adding it to an application, read [Integrating with an AI coding agent](README.md#integrating-with-an-ai-coding-agent) in the README and the PonchoPay API docs at https://docs.ponchopay.com/llms-full.txt.
+
 ## Commands
 
 Documented checks only. There is no CI, no `phpunit.xml`, and no `phpstan.neon`. phpstan is installed for the editor (`.phpactor.json`); do not add a config or treat `phpstan analyse` as required.

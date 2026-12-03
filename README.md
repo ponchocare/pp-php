@@ -29,6 +29,18 @@ And the `Client` class which provides the following methods:
 - [parseCallback](https://github.com/ponchocare/pp-php/blob/master/docs/client/parseCallback.md): This method allows to parse a callback received from PonchoPay.
 - [parseRequest](https://github.com/ponchocare/pp-php/blob/master/docs/client/parseRequest.md): This method allows to parse a request received from PonchoPay.
 
+## Integrating with an AI coding agent
+
+The [PonchoPay API docs](https://docs.ponchopay.com/) have a prompt to give AI coding agents such as Claude Code, Cursor or GitHub Copilot: see [Integrate with an AI agent](https://docs.ponchopay.com/getting-started/ai-agents/). The whole of the docs is also in one file for agents: [`llms-full.txt`](https://docs.ponchopay.com/llms-full.txt).
+
+If you're an agent adding this package to an application:
+
+- Read [`llms-full.txt`](https://docs.ponchopay.com/llms-full.txt) before writing code, especially Payment lifecycle, Authentication and the Webhooks overview.
+- Build against demo (`https://demo.ponchopay.com/`) with the integration key in an environment variable. Never put the key in browser code, logs or the repository.
+- Change order state only from verified webhooks, never from the redirects. Skip webhooks whose `id` you've already handled.
+- Create one `PonchoPay\Client` with the key and the base URL. `initiatePayment()` and `initiateSubscription()` return the URL to send the parent to.
+- Verify and parse webhooks with `$client->parseCallback($signature, $rawBody)`, or `parseRequest()` with a PSR-7 request. See the [PHP SDK page](https://docs.ponchopay.com/sdks/php/#handle-webhooks).
+
 ## Development
 
 ### Linting and formatting
